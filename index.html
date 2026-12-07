@@ -124,12 +124,28 @@
   .shot-cell.none input{margin-top:3px;}
   .shot-cell.none.diff{background:var(--warn-soft);}
   button.mini{font-size:12px;padding:2px 8px;margin:4px 0 0;min-height:0;}
+  /* 7. おもちゃ上限・かざりつけ上限の検証用の家具を選ぶ */
+  .card.koko h2 .no{background:var(--accent);}
+  .card.koko{border-color:var(--accent-soft);}
+  .koko-pick{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:10px 0;max-width:620px;}
+  .koko-pick label{font-weight:700;white-space:nowrap;}
+  .koko-pick input, .koko-out select{font-family:var(--font-body);font-size:15px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);width:100%;max-width:100%;background:#fff;}
+  .koko-wrap{overflow-x:auto;margin:8px 0;}
+  table.koko-t{font-size:14px;min-width:760px;}
+  table.koko-t td{vertical-align:top;padding:4px 8px;min-width:7em;}
+  table.koko-t td.mark{min-width:0;font-family:var(--font-head);font-weight:800;text-align:center;font-size:17px;}
+  table.koko-t td.c{text-align:center;min-width:0;white-space:nowrap;}
+  table.koko-t tr.dup td{background:var(--warn-soft);}
+  .koko-out select{min-width:220px;}
+  .koko-mode{border:1px solid var(--border);border-radius:12px;padding:4px 14px;margin:10px 0;background:#FFFDF8;}
+  .koko-mode label.chk{margin:8px 0;}
+  .koko-mode label.chk input{width:18px;height:18px;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>ツールデータ変換</h1>
-  <p class="lead">Excel(<code>ぽこあマスタデータ.xlsx</code>)から、<code>data.js</code>(ポケモン・家具・施設)、<code>lang.js</code>(翻訳)、<code>index.html</code>(お知らせ・このツールについて・使い方・Q&amp;A・検証の表)を、作り直すページです。足した分・変わった分を、表示して確かめられます。ファイルを選んだだけでは、何も始まりません。「変換する」ボタンを押したときに、はじめて変換します。このページは、あなたのパソコンの中だけで動きます(データは、どこにも送られません。Claude も使いません)。いちばん下の「6」では、ゲーム画面のスクショから、家具の訳を取り出せます(「6」だけは、文字を読むためのプログラムとデータを、インターネットから読み込みます。画像は、どこにも送りません)。</p>
+  <p class="lead">Excel(<code>ぽこあマスタデータ.xlsx</code>)から、<code>data.js</code>(ポケモン・家具・施設)、<code>lang.js</code>(翻訳)、<code>index.html</code>(お知らせ・このツールについて・使い方・Q&amp;A・検証の表)を、作り直すページです。足した分・変わった分を、表示して確かめられます。ファイルを選んだだけでは、何も始まりません。「変換する」ボタンを押したときに、はじめて変換します。このページは、あなたのパソコンの中だけで動きます(データは、どこにも送られません。Claude も使いません)。「6」では、ゲーム画面のスクショから、家具の訳を取り出せます(「6」だけは、文字を読むためのプログラムとデータを、インターネットから読み込みます。画像は、どこにも送りません)。いちばん下の「7」では、ポケモンのおもちゃ上限・かざりつけ上限を調べるための家具を、選べます。</p>
 
   <div class="card">
     <h2>はじめに(先にやっておくこと)</h2>
@@ -299,6 +315,52 @@
     <div class="status" id="stS">まだ、画像が選ばれていません。</div>
     <div id="shotOut"></div>
   </div>
+
+  <div class="card koko" id="cardK">
+    <h2><span class="no">7</span>おもちゃ・かざりつけの上限を調べるための家具を選ぶ</h2>
+    <p>ポケモンを選ぶと、そのポケモンの「おもちゃ上限」「かざりつけ上限」を、ゲームの中で確かめるための家具(きゅうけい1つ・かざりつけ3つ・おもちゃ2つ)を、Excel の「家具リスト」シートから選びます。選び方は2つあります。<b>「1」〜「6」とは別の作業です</b>(この「7」では、Excel だけを使います)。</p>
+    <div class="koko-mode">
+      <label class="chk"><input type="radio" name="kokoMode" value="0" checked><span><b>0つ完全不一致(おすすめ)</b>：選んだポケモン全員の好物に、<b>1つも一致しない</b>家具を選びます。家具を1つ置くたびに、ポケモンが<b>リアクションするかどうか</b>で、上限を調べます(例：おもちゃ上限が2のポケモンは、おもちゃを2個目まではリアクションし、3個目からはリアクションしません)。家具を使いまわしやすい方法です。<b>8匹まで</b>(おすすめは4匹まで)。</span></label>
+      <label class="chk"><input type="radio" name="kokoMode" value="1"><span><b>1つ一致</b>：選んだポケモン全員の好物に、<b>ちょうど1つ</b>一致する家具を選びます。住み心地を聞いて「最高」になるかで、上限を調べます。<b>3匹まで</b>。</span></label>
+    </div>
+    <details><summary>選び方のきまり</summary>
+      <ol>
+        <li>住み心地の上限：おもちゃ上限＋かざりつけ上限は、3になります(例：おもちゃ2・かざりつけ1)。きゅうけいの上限は、どのポケモンも1です。数は、家具ではなく、好物の属性が一致した数で数えます(1つ一致の家具2つでも、2つ一致の家具1つでも、2と数えます)。</li>
+        <li>「0つ完全不一致」：家具の属性が、選んだポケモンのだれの好物にも、1つも当たらないものを選びます。この上限の反応は、好物が一致しない家具でも同じように起きます(検証者様の情報)。</li>
+        <li>「1つ一致」：かざりつけ・おもちゃは、選んだポケモン全員の好物に<b>ちょうど1個だけ</b>一致するものを選びます(2個一致すると、2個分に数えられるため)。きゅうけいは、上限が1なので、全員の好物に<b>1個以上</b>一致すればよいことにします。一致する属性は、ほかの家具と重なってもかまいません(2026年10月19日の、【9008】バケッチャ・【9009】パンプジンの検証で確かめました)。</li>
+        <li>どちらの方法でも、だれかの「苦手」の属性をもつ家具と、「環境1」「環境2」が入っている家具(照明・暖房など、環境を変える家具)は、選びません。同じ家具は、2回選びません(同じ家具を2個置くと、2個目は数えられないようです)。</li>
+        <li>きゅうけいは、<b>選んだポケモン全員が使えるサイズのもの</b>(選んだポケモンの中で、いちばん大きいサイズ以上)だけを選びます(1つ一致では、その中でクッションベッドを先に選びます)。</li>
+        <li>選ぶ順番：レシピありを先に、作りやすさレベルが高いもの(3が、いちばん作りやすい)を先に、(きゅうけい以外は)サイズが小さいものを先に、選びます。</li>
+        <li>結果の表の▼の一覧から、ほかの家具に選び直せます(一覧には、条件に合う家具だけが出ます)。</li>
+      </ol>
+    </details>
+    <div class="method" id="kgBox">
+      <h3>No.の範囲で、自動でグループに分けて選ぶ(0つ完全不一致)</h3>
+      <p>No.の範囲を入れると、その中のポケモン(居住可否が×のポケモンは除く)を、<b>好物の属性が似たグループ</b>に自動で分けて、グループごとに、全員の好物に1つも一致しない家具(きゅうけい1・かざりつけ3・おもちゃ2)を選びます。DLCで追加されるポケモン(例：No.1001〜1050)を、まとめて調べるときに使います。1つの家に住める数(4匹)は、考えません。</p>
+      <ol>
+        <li>上の「1」で、<code>ぽこあマスタデータ.xlsx</code> を選んでおきます。</li>
+        <li>下の「No.」の2つの四角に、はじめのNo.と、おわりのNo.を入れます(例：1001 と 1050。おわりのNo.もふくみます。1028.5 のような小数のNo.も、範囲の中なら入ります)。</li>
+        <li>「グループ分けして家具を選ぶ」ボタンをクリックします。下に、グループごとのポケモンと家具が出ます。</li>
+        <li>(必要なときだけ)「結果をコピーする」ボタンで、Excel やメモ帳に貼り付けられる形で、コピーします。</li>
+      </ol>
+      <div class="row"><b>No.</b><input id="kgFrom" type="text" value="1001" style="width:7em;font-family:var(--font-body);font-size:15px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);">〜<input id="kgTo" type="text" value="1050" style="width:7em;font-family:var(--font-body);font-size:15px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);"><button id="kgRun" type="button" disabled>グループ分けして家具を選ぶ</button><button id="kgCopy" class="sub" type="button" disabled>結果をコピーする</button></div>
+      <div class="status" id="stG">上の「1」で、Excel を選ぶと、ボタンが押せるようになります。</div>
+      <div id="kgOut" class="koko-out"></div>
+    </div>
+    <h3 style="font-family:var(--font-head);font-size:16px;margin:16px 0 4px;">ポケモンを選んで調べるとき(0つ完全不一致は8匹まで、1つ一致は3匹まで)の手順</h3>
+    <ol>
+      <li>上の「1」の「Excel を選ぶ」ボタンをクリックして、<code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール</code> フォルダの <code>ぽこあマスタデータ.xlsx</code> を選びます(data.js などは、選ばなくてかまいません)。</li>
+      <li>上の2つの選び方のうち、使うほうの左の〇をクリックします。</li>
+      <li>下の「ポケモン1」の四角をクリックして、ポケモンの名前を入れます(名前の一部を入れると、一覧が出るので、クリックして選びます)。2匹目からは、「ポケモン2」から順に入れます(空のままでもかまいません)。</li>
+      <li>「家具を選ぶ」ボタンをクリックします。下に、家具の表と、検証の手順が出ます。</li>
+      <li>(必要なときだけ)「結果をコピーする」ボタンをクリックすると、家具の表と手順を、Excel やメモ帳に貼り付けられる形で、コピーします。</li>
+    </ol>
+    <div class="koko-pick" id="kokoPick"></div>
+    <datalist id="kokoList"></datalist>
+    <div class="row"><button id="kokoRun" type="button" disabled>家具を選ぶ</button><button id="kokoCopy" class="sub" type="button" disabled>結果をコピーする</button></div>
+    <div class="status" id="stK">上の「1」で、Excel を選ぶと、ポケモンを選べるようになります。</div>
+    <div id="kokoOut" class="koko-out"></div>
+  </div>
 </div>
 
 <script>
@@ -447,7 +509,7 @@
     // ポケモン
     var tp = table(sh[nk("ポケモンリスト")], "ポケモン名"), pok = [], seen = {};
     if (!tp) R.errors.push("「ポケモンリスト」シートに、「ポケモン名」という見出しが見つかりません。");
-    else if (needHead(tp, "ポケモンリスト", ["環境", "好物1", "好物2", "好物3", "好物4", "好物5", "ｻｲｽﾞ", "ﾀｲﾌﾟ1", "ﾀｲﾌﾟ2", "苦手", "居住可否", "好きな味"], R.errors)){
+    else if (needHead(tp, "ポケモンリスト", ["環境", "好物1", "好物2", "好物3", "好物4", "好物5", "ｻｲｽﾞ", "ﾀｲﾌﾟ1", "ﾀｲﾌﾟ2", "苦手", "居住可否", "好きな味", "おもちゃ上限", "かざりつけ上限"], R.errors)){
       tp.recs.forEach(function(r){
         var n = S(g(r, "ポケモン名")); if (!n) return;
         var likes = [1, 2, 3, 4, 5].map(function(i){ return S(g(r, "好物" + i)); }), env = S(g(r, "環境")), size = num(g(r, "ｻｲｽﾞ")), lv = S(g(r, "居住可否")), miss = [];
@@ -458,10 +520,22 @@
         if (["", "〇", "○", "×"].indexOf(lv) < 0) miss.push("居住可否の書き方");
         var taste = S(g(r, "好きな味"));
         if (taste && TASTES.indexOf(taste) < 0) miss.push("好きな味の書き方(" + taste + ")");
+        // おもちゃ上限・かざりつけ上限(0〜3の数字。空でもよい。2026年10月20日に追加。仮住まいシミュレータが使う)
+        // 数字の 0 も、ちゃんと 0 として読む(S() は 0 を空にするので、ここでは使わない)
+        var capRd = function(head){
+          var raw = g(r, head);
+          if (raw === null || raw === undefined || String(raw).trim() === "") return null;
+          var t = String(raw).normalize("NFKC").trim();
+          if (!/^[0-3]$/.test(t)){ miss.push(head + "(0〜3の数字でない)"); return null; }
+          return Number(t);
+        };
+        var toyMax = capRd("おもちゃ上限"), decoMax = capRd("かざりつけ上限");
         if (miss.length){ R.skipped.push("ポケモン「" + n + "」：" + miss.join("・")); return; }
+        if ((toyMax === null) !== (decoMax === null)) R.warns.push("ポケモン「" + n + "」：おもちゃ上限・かざりつけ上限の、片方だけが入っています(入れるときは、両方入れてください)。");
+        else if (toyMax !== null && toyMax + decoMax !== 3) R.warns.push("ポケモン「" + n + "」：おもちゃ上限＋かざりつけ上限が、3になっていません(" + toyMax + "＋" + decoMax + ")。");
         if (seen[n]){ R.errors.push("「ポケモンリスト」シートに、同じ名前のポケモンが2つあります：「" + n + "」"); return; }
         seen[n] = true;
-        pok.push({ name: n, likes: likes, dislike: S(g(r, "苦手")) || null, size: size, env: env, types: [S(g(r, "ﾀｲﾌﾟ1")), S(g(r, "ﾀｲﾌﾟ2"))].filter(Boolean), livable: lv !== "×", taste: taste || null });
+        pok.push({ name: n, likes: likes, dislike: S(g(r, "苦手")) || null, size: size, env: env, types: [S(g(r, "ﾀｲﾌﾟ1")), S(g(r, "ﾀｲﾌﾟ2"))].filter(Boolean), livable: lv !== "×", taste: taste || null, toyMax: toyMax, decoMax: decoMax });
       });
     }
     // 家具グループ
@@ -1195,7 +1269,7 @@
   }
 
   // ---------- 見比べる ----------
-  var LABEL = { likes: "好物", dislike: "苦手", size: "ｻｲｽﾞ", env: "環境", envVal: "環境数値", types: "ﾀｲﾌﾟ", livable: "居住可否", taste: "好きな味", usage: "用途", attrs: "属性", recipe: "ﾚｼﾋﾟ", ease: "作りやすさﾚﾍﾞﾙ", group: "グループ", en: "英語", ko: "韓国語", zhHans: "中国語(簡体字)", zhHant: "中国語(繁体字)" };
+  var LABEL = { likes: "好物", dislike: "苦手", size: "ｻｲｽﾞ", env: "環境", envVal: "環境数値", types: "ﾀｲﾌﾟ", livable: "居住可否", taste: "好きな味", toyMax: "おもちゃ上限", decoMax: "かざりつけ上限", usage: "用途", attrs: "属性", recipe: "ﾚｼﾋﾟ", ease: "作りやすさﾚﾍﾞﾙ", group: "グループ", en: "英語", ko: "韓国語", zhHans: "中国語(簡体字)", zhHant: "中国語(繁体字)" };
   function show(k, v){
     if (v === undefined || v === null) return "(なし)";
     if (k === "livable") return v ? "〇" : "×";
@@ -1454,8 +1528,10 @@
     return readXlsx(f).then(function(book){
       state.x = { file: f, book: book, size: f.size, mod: f.lastModified };
       setStatus("stX", "ok", "読み込みました：「" + esc(f.name) + "」(最後に保存した日時：" + esc(when(f)) + "。シート " + book.names.length + " 枚)");
+      kokoLoad();  // 「7」(おもちゃ上限・かざりつけ上限の検証用の家具)で使う
     }).catch(function(e){
       state.x = null;
+      kokoLoad();
       setStatus("stX", "ng", e && e.message === "old-browser" ? "このブラウザでは、Excel ファイルを読めません。新しい Chrome か Edge で、このページを開いてください。" : "「" + esc(f.name) + "」を、Excel ファイルとして読めませんでした。ぽこあマスタデータ.xlsx を選んでいるか、確かめてください。");
     });
   }
@@ -2709,6 +2785,349 @@
     });
   });
   shotRefresh();
+
+  // ---------- 7. おもちゃ上限・かざりつけ上限を調べるための家具を選ぶ ----------
+  // 2026年10月19日に追加。2026年10月20日に「0つ完全不一致」を追加し、Excel の「おもちゃ上限」「かざりつけ上限」の列に合わせた(「住み心地パターン」「おもちゃ」の列は、なくなった)。
+  // 上限：おもちゃ上限＋かざりつけ上限＝3、きゅうけいは全員1。数は、好物の属性が一致した数(家具の数ではない)。
+  // 0つ完全不一致：選んだ全員の好物に1つも当たらない家具。置いたときのリアクションの数で、上限を調べる(好物でない家具でも、上限の反応は同じ)。
+  // 1つ一致：かざりつけ・おもちゃは全員の好物に「ちょうど1個」、きゅうけいは「1個以上」一致。住み心地が「最高」になるかで調べる。
+  // どちらも：だれかの苦手をもつ家具・環境1／環境2がある家具は選ばない。同じ家具は2回選ばない。
+  var KOKO_FOOD = { "あまい": "モモン・マメ", "すっぱい": "ナナシ・トマト", "にがい": "チーゴ・イモ", "しぶい": "カゴ・小麦", "からい": "クルトン・ニンジン" };
+  var KOKO_SLOTS = [["K", "きゅうけい"], ["A", "かざりつけ"], ["B", "かざりつけ"], ["C", "かざりつけ"], ["X", "おもちゃ"], ["Y", "おもちゃ"]];
+  var KOKO_BED = "クッションベッド";  // 1つ一致のときは、条件に合えば、クッションベッドを先に選ぶ
+  var KOKO_IN = 8, KOKO_MAX = { "0": 8, "1": 3 };  // 0つ完全不一致は8匹まで(DLC第一弾の52匹で、4匹なら98%、5匹なら91%、8匹なら54%の組み合わせで、レシピありの家具だけで選べた)
+  var koko = { pok: [], byKey: {}, fur: [], res: null };
+  (function(){
+    var h = [], i;
+    for (i = 1; i <= KOKO_IN; i++) h.push('<label for="kokoP' + i + '">ポケモン' + i + '</label><input id="kokoP' + i + '" list="kokoList" autocomplete="off" placeholder="' + (i === 1 ? "例：フシギダネ" : "(空でもかまいません)") + '">');
+    $("kokoPick").innerHTML = h.join("");
+  })();
+  function kokoMode(){ var r = document.querySelector('input[name="kokoMode"]:checked'); return r ? r.value : "0"; }
+  function kokoSplit(s){ return String(s === null || s === undefined ? "" : s).split(/[、,，\/／・]/).map(function(x){ return S(x); }).filter(Boolean); }
+  // 上限の数(0 も、ちゃんと 0 として読む。空や数字でないものは null)
+  function kokoCap(v){ if (v === 0) return 0; var t = nk(S(v)).trim(); return /^[0-9]$/.test(t) ? Number(t) : null; }
+  function kokoLoad(){
+    koko = { pok: [], byKey: {}, fur: [], res: null };
+    $("kokoOut").innerHTML = ""; $("kokoCopy").disabled = true; $("kokoList").innerHTML = "";
+    if ($("kgRun")){ $("kgRun").disabled = true; $("kgCopy").disabled = true; $("kgOut").innerHTML = ""; KG.res = null; setStatus("stG", "", "上の「1」で、Excel を選ぶと、ボタンが押せるようになります。"); }
+    var book = state.x && state.x.book;
+    if (!book){ $("kokoRun").disabled = true; setStatus("stK", "", "上の「1」で、Excel を選ぶと、ポケモンを選べるようになります。"); return; }
+    var sh = book.sheets, errs = [];
+    var tp = sh[nk("ポケモンリスト")] ? table(sh[nk("ポケモンリスト")], "ポケモン名") : null;
+    var tf = sh[nk("家具リスト")] ? table(sh[nk("家具リスト")], "家具名") : null;
+    if (!tp) errs.push("「ポケモンリスト」シートか、その「ポケモン名」の見出しが、見つかりません。");
+    else needHead(tp, "ポケモンリスト", ["好物1", "好物2", "好物3", "好物4", "好物5", "苦手", "好きな味"], errs);
+    if (!tf) errs.push("「家具リスト」シートか、その「家具名」の見出しが、見つかりません。");
+    else needHead(tf, "家具リスト", ["用途", "ｻｲｽﾞ", "環境1", "環境2", "ﾚｼﾋﾟ", "属性1", "属性2", "属性3", "属性4", "属性5", "属性6", "属性7"], errs);
+    if (errs.length){ $("kokoRun").disabled = true; setStatus("stK", "ng", esc(errs.join(" "))); return; }
+    var opts = [];
+    tp.recs.forEach(function(r){
+      var n = S(g(r, "ポケモン名")); if (!n) return;
+      var no = g(r, "NO."); no = (no === null || no === undefined) ? "" : String(no).trim();
+      var sz = num(g(r, "ｻｲｽﾞ"));
+      var p = { no: no, name: n, likes: [1, 2, 3, 4, 5].map(function(i){ return S(g(r, "好物" + i)); }).filter(Boolean), dislikes: kokoSplit(g(r, "苦手")), taste: S(g(r, "好きな味")), tc: kokoCap(g(r, "おもちゃ上限")), dc: kokoCap(g(r, "かざりつけ上限")), live: S(g(r, "居住可否")), size: typeof sz === "number" ? sz : null };
+      p.label = (no ? "【" + no + "】" : "") + n;
+      koko.pok.push(p);
+      if (!koko.byKey[p.label]) koko.byKey[p.label] = p;
+      if (!koko.byKey[nk(n)]) koko.byKey[nk(n)] = p;
+      opts.push('<option value="' + esc(p.label) + '"></option>');
+    });
+    $("kokoList").innerHTML = opts.join("");
+    tf.recs.forEach(function(r){
+      var n = S(g(r, "家具名")); if (!n) return;
+      var ezRaw = g(r, "作りやすさﾚﾍﾞﾙ"), ez = null, size = num(g(r, "ｻｲｽﾞ"));
+      if (ezRaw !== null && ezRaw !== undefined && /^[0-3]$/.test(nk(ezRaw).trim())) ez = Number(nk(ezRaw).trim());
+      koko.fur.push({ no: S(g(r, "No.")), name: n, usage: S(g(r, "用途")), attrs: [1, 2, 3, 4, 5, 6, 7].map(function(i){ return S(g(r, "属性" + i)); }).filter(Boolean), size: typeof size === "number" ? size : null, recipe: S(g(r, "ﾚｼﾋﾟ")) === "有", ease: ez, env: [S(g(r, "環境1")), S(g(r, "環境2"))].filter(Boolean) });
+    });
+    $("kokoRun").disabled = false;
+    $("kgRun").disabled = false; setStatus("stG", "ok", "No.の範囲を入れて、「グループ分けして家具を選ぶ」ボタンをクリックしてください。");
+    setStatus("stK", "ok", "Excel を読み込みました(ポケモン " + fmt(koko.pok.length) + " 匹・家具 " + fmt(koko.fur.length) + " 種類)。ポケモンを入れて、「家具を選ぶ」ボタンをクリックしてください。");
+  }
+  function kokoFind(v){
+    v = S(v); if (!v) return null;
+    var p = koko.byKey[v] || koko.byKey[nk(v)];
+    if (!p){ var m = /^[【\[]\s*([^】\]]+)\s*[】\]]\s*(.+)$/.exec(nk(v)); if (m) p = koko.byKey[nk(m[2])]; }
+    return p || { bad: v };
+  }
+  function kokoBig(ps){ return Math.max.apply(null, ps.map(function(p){ return p.size || 1; })); }
+  function kokoHits(f, p){ return f.attrs.filter(function(a){ return p.likes.indexOf(a) >= 0; }); }
+  function kokoCand(ps, usage, mode){
+    var bad = {};
+    ps.forEach(function(p){ p.dislikes.forEach(function(d){ bad[d] = true; }); });
+    var big = kokoBig(ps), rest = usage === "きゅうけい";
+    return koko.fur.filter(function(f){
+      if (f.usage !== usage || f.env.length) return false;
+      if (f.attrs.some(function(a){ return bad[a]; })) return false;
+      if (rest && (f.size === null || f.size < big)) return false;  // きゅうけいは、全員が使えるサイズだけ
+      return ps.every(function(p){ var n = kokoHits(f, p).length; return mode === "0" ? n === 0 : (rest ? n >= 1 : n === 1); });
+    }).sort(function(a, b){
+      var ea = a.ease === null ? -1 : a.ease, eb = b.ease === null ? -1 : b.ease;
+      var sa = a.size === null ? 99 : a.size, sb = b.size === null ? 99 : b.size;
+      if (rest){
+        if (mode === "1"){ var ca = a.name === KOKO_BED ? 1 : 0, cb = b.name === KOKO_BED ? 1 : 0; if (cb - ca) return cb - ca; }
+      }
+      return (b.recipe - a.recipe) || (eb - ea) || (rest ? (b.size || 0) - (a.size || 0) : (sa - sb)) || ((parseFloat(a.no) || 99999) - (parseFloat(b.no) || 99999));
+    });
+  }
+  function kokoRun(){
+    if (!koko.pok.length) return;
+    var ps = [], bad = [], seen = {}, mode = kokoMode(), i;
+    for (i = 1; i <= KOKO_IN; i++){
+      var p = kokoFind($("kokoP" + i).value); if (!p) continue;
+      if (p.bad){ bad.push(p.bad); continue; }
+      if (seen[p.label]) continue; seen[p.label] = true; ps.push(p);
+    }
+    var err = "";
+    if (bad.length) err = "「" + esc(bad.join("」「")) + "」というポケモンが、「ポケモンリスト」シートに見つかりません。一覧から選び直してください。";
+    else if (!ps.length) err = "「ポケモン1」に、ポケモンの名前を入れてください。";
+    else if (ps.length > KOKO_MAX[mode]) err = (mode === "1" ? "「1つ一致」" : "「0つ完全不一致」") + "で選べるのは、" + KOKO_MAX[mode] + " 匹までです(いまは " + ps.length + " 匹)。ポケモンを減らすか、選び方を変えてください。";
+    if (err){ koko.res = null; $("kokoOut").innerHTML = ""; $("kokoCopy").disabled = true; setStatus("stK", "ng", err); return; }
+    var cand = { "きゅうけい": kokoCand(ps, "きゅうけい", mode), "かざりつけ": kokoCand(ps, "かざりつけ", mode), "おもちゃ": kokoCand(ps, "おもちゃ", mode) }, sel = {}, used = {};
+    KOKO_SLOTS.forEach(function(s){
+      var pick = cand[s[1]].filter(function(f){ return !used[f.name]; })[0] || null;
+      sel[s[0]] = pick ? pick.name : "";
+      if (pick) used[pick.name] = true;
+    });
+    koko.res = { ps: ps, cand: cand, sel: sel, mode: mode };
+    kokoRender();
+  }
+  function kokoGet(slot){
+    var R = koko.res, s = KOKO_SLOTS.filter(function(x){ return x[0] === slot; })[0];
+    return R.cand[s[1]].filter(function(f){ return f.name === R.sel[slot]; })[0] || null;
+  }
+  function kokoHitText(f, ps){
+    if (koko.res && koko.res.mode === "0") return "(一致なし)";
+    var hs = ps.map(function(p){ return kokoHits(f, p).join("・"); });
+    if (hs.every(function(h){ return h === hs[0]; })) return hs[0];
+    return ps.map(function(p, i){ return p.name + "：" + hs[i]; }).join("／");
+  }
+  function kokoRecipe(f){ return f.recipe ? "有" + (f.ease !== null ? "・レベル" + f.ease : "") : "無"; }
+  function kokoName(slot){ var f = kokoGet(slot); return f ? f.name : "(なし)"; }
+  function kokoCapText(p){ return p.tc === null || p.dc === null ? "" : "おもちゃ" + p.tc + "・かざりつけ" + p.dc; }
+  // 手順の表：[手順, すること, 住処の中の家具(1つ一致だけ), おもちゃ, かざりつけ, きゅうけい, わかること, 見こみを出す関数]
+  function kokoSteps(){
+    var R = koko.res;
+    if (R.mode === "0") return [
+      ["1", "K(" + kokoName("K") + ")を置く", "", "", "", "1", "きゅうけい：全員がリアクションするはず(上限は全員1)", function(){ return "する"; }],
+      ["2", "X(" + kokoName("X") + ")を置く", "", "1", "", "", "リアクションしたら、おもちゃ上限は1以上", function(p){ return p.tc === null ? "" : (p.tc >= 1 ? "する" : "しない"); }],
+      ["3", "Y(" + kokoName("Y") + ")を置く", "", "2", "", "", "リアクションしたら、おもちゃ上限は2", function(p){ return p.tc === null ? "" : (p.tc >= 2 ? "する" : "しない"); }],
+      ["4", "A(" + kokoName("A") + ")を置く", "", "", "1", "", "リアクションしたら、かざりつけ上限は1以上", function(p){ return p.dc === null ? "" : (p.dc >= 1 ? "する" : "しない"); }],
+      ["5", "B(" + kokoName("B") + ")を置く", "", "", "2", "", "リアクションしたら、かざりつけ上限は2以上", function(p){ return p.dc === null ? "" : (p.dc >= 2 ? "する" : "しない"); }],
+      ["6", "C(" + kokoName("C") + ")を置く", "", "", "3", "", "リアクションしたら、かざりつけ上限は3", function(p){ return p.dc === null ? "" : (p.dc >= 3 ? "する" : "しない"); }]
+    ];
+    return [
+      ["1", "K＋A＋B＋C", kokoName("K") + "＋" + kokoName("A") + "＋" + kokoName("B") + "＋" + kokoName("C"), "0", "3", "1", "「最高」になったら、おもちゃ上限0・かざりつけ上限3", function(p){ return p.tc === null ? "" : (p.tc === 0 ? "最高" : "最高にならない"); }],
+      ["2", "Cを片づけて、Xを置く(K＋A＋B＋X)", kokoName("K") + "＋" + kokoName("A") + "＋" + kokoName("B") + "＋" + kokoName("X"), "1", "2", "1", "「最高」になったら、おもちゃ上限1・かざりつけ上限2", function(p){ return p.tc === null ? "" : (p.tc === 1 ? "最高" : "最高にならない"); }],
+      ["3", "Bを片づけて、Yを置く(K＋A＋X＋Y)", kokoName("K") + "＋" + kokoName("A") + "＋" + kokoName("X") + "＋" + kokoName("Y"), "2", "1", "1", "「最高」になったら、おもちゃ上限2・かざりつけ上限1", function(p){ return p.tc === null ? "" : (p.tc === 2 ? "最高" : "最高にならない"); }]
+    ];
+  }
+  function kokoRender(){
+    var R = koko.res, ps = R.ps, h = [], miss = [], dup = {}, cnt = {}, zero = R.mode === "0";
+    KOKO_SLOTS.forEach(function(s){ var n = R.sel[s[0]]; if (!n) miss.push(s[0] + "(" + s[1] + ")"); else cnt[n] = (cnt[n] || 0) + 1; });
+    Object.keys(cnt).forEach(function(n){ if (cnt[n] > 1) dup[n] = true; });
+    h.push('<p class="muted">選び方：<b>' + (zero ? "0つ完全不一致(リアクションで調べる)" : "1つ一致(住み心地で調べる)") + "</b></p>");
+    // ポケモンの表
+    h.push('<h3 style="font-family:var(--font-head);font-size:16px;margin:14px 0 4px;">調べるポケモン</h3><div class="koko-wrap"><table class="koko-t"><tr><th>ポケモン</th><th>ｻｲｽﾞ</th><th>好物</th><th>苦手</th><th>好きな味(メタモンからもらう食べ物)</th><th>Excel の「おもちゃ上限」</th><th>Excel の「かざりつけ上限」</th></tr>');
+    ps.forEach(function(p){
+      h.push("<tr><td>" + esc(p.label) + '</td><td class="c">' + esc(p.size === null ? "" : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + "</td><td>" + esc(p.taste ? p.taste + (KOKO_FOOD[p.taste] ? "(" + KOKO_FOOD[p.taste] + ")" : "") : "(空欄)") + '</td><td class="c">' + esc(p.tc === null ? "(空欄)" : p.tc) + '</td><td class="c">' + esc(p.dc === null ? "(空欄)" : p.dc) + "</td></tr>");
+    });
+    h.push("</table></div>");
+    if (ps.length > 1 && !zero){
+      var common = ps[0].likes.filter(function(a){ return ps.every(function(p){ return p.likes.indexOf(a) >= 0; }); });
+      h.push('<p class="muted">全員に共通する好物：' + esc(common.join("・") || "(なし。ポケモンごとに、ちがう属性で1個ずつ一致する家具を選びます)") + "</p>");
+    }
+    if (zero && ps.length > 4) h.push('<p class="muted">1つの家に住めるのは4匹までなので、5匹以上のときは、同じ家具を、家ごとに用意するか、家から家へ移して調べます。</p>');
+    if (miss.length) h.push('<div class="box warn"><h3>家具が足りません</h3>' + esc(miss.join("、")) + " に入る家具が、条件に合うものの中に、ありません(同じ用途の家具を、2回は選ばないため)。" + (ps.length > 1 ? "ポケモンの数を減らして、選び直してください。" : "この1匹は、この方法では調べられません。") + (miss.some(function(x){ return x.charAt(0) === "K"; }) ? "きゅうけいは、全員が使えるサイズ(" + kokoBig(ps) + "マス以上)のものだけを選ぶので、大きいポケモンがいると、見つからないことがあります。" + (zero ? "きゅうけいの上限は全員1なので、おもちゃ・かざりつけの上限を調べるだけなら、きゅうけいは置かなくてもかまいません。" : "") : "") + "</div>");
+    // 家具の表
+    h.push('<h3 style="font-family:var(--font-head);font-size:16px;margin:14px 0 4px;">選んだ家具</h3><div class="koko-wrap"><table class="koko-t"><tr><th>記号</th><th>用途</th><th>家具名(▼で選び直せます)</th><th>' + (zero ? "好物との一致" : "一致する属性") + "</th><th>" + (zero ? "属性" : "その他の属性") + "</th><th>レシピ・作りやすさ</th><th>ｻｲｽﾞ</th><th>家具No.</th></tr>");
+    KOKO_SLOTS.forEach(function(s){
+      var list = R.cand[s[1]], f = kokoGet(s[0]);
+      var opt = ['<option value="">(選ばない)</option>'].concat(list.map(function(c){ return '<option value="' + esc(c.name) + '"' + (f && c.name === f.name ? " selected" : "") + ">" + esc(c.name + "(" + (zero ? c.attrs.join("・") : kokoHitText(c, ps)) + "・レシピ" + kokoRecipe(c) + ")") + "</option>"; })).join("");
+      h.push("<tr" + (f && dup[f.name] ? ' class="dup"' : "") + '><td class="mark">' + s[0] + '</td><td class="c">' + s[1] + '</td><td><select data-slot="' + s[0] + '">' + opt + "</select>" + (f && dup[f.name] ? '<div class="muted">同じ家具を、2回選んでいます。ほかの家具に、選び直してください(同じ家具の2個目は、数えられないようです)。</div>' : "") + "</td>");
+      if (f){
+        var hit = {}; ps.forEach(function(p){ kokoHits(f, p).forEach(function(a){ hit[a] = true; }); });
+        h.push("<td>" + esc(kokoHitText(f, ps)) + "</td><td>" + esc(f.attrs.filter(function(a){ return !hit[a]; }).join("・") || "(なし)") + '</td><td class="c">' + esc(kokoRecipe(f)) + '</td><td class="c">' + esc(f.size === null ? "" : f.size) + '</td><td class="c">' + esc(f.no) + "</td></tr>");
+      } else h.push('<td colspan="5" class="muted">(なし)</td></tr>');
+    });
+    h.push("</table></div>");
+    h.push('<p class="muted">条件に合う家具の数：きゅうけい ' + R.cand["きゅうけい"].length + " 種類・かざりつけ " + R.cand["かざりつけ"].length + " 種類・おもちゃ " + R.cand["おもちゃ"].length + " 種類(レシピありは、きゅうけい " + R.cand["きゅうけい"].filter(function(f){ return f.recipe; }).length + "・かざりつけ " + R.cand["かざりつけ"].filter(function(f){ return f.recipe; }).length + "・おもちゃ " + R.cand["おもちゃ"].filter(function(f){ return f.recipe; }).length + ")</p>");
+    // 手順の表
+    var steps = kokoSteps();
+    var res = ps.map(function(p){ return "<th>" + esc(p.label) + "<br>見こみ／結果</th>"; }).join("");
+    h.push('<h3 style="font-family:var(--font-head);font-size:16px;margin:14px 0 4px;">検証の手順</h3><div class="koko-wrap"><table class="koko-t"><tr><th>手順</th><th>すること</th>' + (zero ? "" : "<th>住処の中の家具</th>") + "<th>おもちゃ</th><th>かざりつけ</th><th>きゅうけい</th><th>わかること</th>" + res + "</tr>");
+    steps.forEach(function(t){
+      h.push('<tr><td class="mark">' + t[0] + "</td><td>" + esc(t[1]) + "</td>" + (zero ? "" : "<td>" + esc(t[2]) + "</td>") + '<td class="c">' + t[3] + '</td><td class="c">' + t[4] + '</td><td class="c">' + t[5] + "</td><td>" + esc(t[6]) + "</td>" + ps.map(function(p){ var e = t[7](p); return '<td class="c">' + (e ? '<span class="muted">見こみ：' + esc(e) + "</span>" : "") + "</td>"; }).join("") + "</tr>");
+    });
+    h.push("</table></div>");
+    var dis = {}; ps.forEach(function(p){ p.dislikes.forEach(function(x){ dis[x] = true; }); }); dis = Object.keys(dis);
+    if (zero){
+      h.push('<ol class="muted"><li>家の中には、ほかの おもちゃ・かざりつけ・きゅうけいを置きません(ほかの家具も、数に入ってしまうため)。家具を3種類置かないと家と認識されないのは、空き家を建てた最初だけなので、からっぽの家から始めてかまいません。</li><li>家具は、1つずつ置きます。置くたびに、全員のリアクションを見て、「見こみ／結果」の列に書きます。</li><li>リアクションしたおもちゃの数が「おもちゃ上限」、リアクションしたかざりつけの数が「かざりつけ上限」です。2つを足すと3になるはずなので、合わないときは、置き直して確かめます。</li><li>「見こみ」は、Excel に入っている上限から出したものです(空欄のポケモンには、出ません)。</li><li>住処の中に、苦手' + (dis.length ? "(" + esc(dis.join("・")) + ")" : "") + "の属性をもつものを、置きません。</li></ol>");
+    } else {
+      h.push('<ol class="muted"><li>どの手順でも、メタモンから、好きな味の食べ物をもらった状態にします(' + esc(ps.map(function(p){ return p.name + "＝" + (p.taste || "空欄"); }).join("、")) + ")。</li><li>住処の中に、苦手" + (dis.length ? "(" + esc(dis.join("・")) + ")" : "") + "の属性をもつものを、置きません。</li><li>環境は、わざと整えません(家具だけの効き目を、確かめるため)。</li><li>3つの手順のうち、「最高」になるのは1つだけのはずです。2つ以上で「最高」になったときは、しくみの理解がちがう可能性があります。</li><li>家具を3種類置かないと家と認識されないのは、空き家を建てた最初だけです。一度家と認識されれば、家具を減らしても(0個でも)住んでくれるので、片づける順番は、気にしなくてかまいません。</li></ol>");
+    }
+    $("kokoOut").innerHTML = h.join("");
+    $("kokoCopy").disabled = !!miss.length;
+    setStatus("stK", miss.length ? "ng" : "ok", miss.length ? "家具が足りないところがあります。下の黄色の枠を見てください。" : esc(ps.map(function(p){ return p.label; }).join("・")) + " の検証用の家具を、選びました(" + (zero ? "0つ完全不一致" : "1つ一致") + ")。");
+  }
+  function kokoTSV(){
+    var R = koko.res, ps = R.ps, L = [], zero = R.mode === "0";
+    L.push(["調べるポケモン", ps.map(function(p){ return p.label; }).join("・"), "選び方", zero ? "0つ完全不一致" : "1つ一致"].join("\t"));
+    L.push(["記号", "用途", "家具名", zero ? "属性" : "一致する属性", "レシピ・作りやすさ", "ｻｲｽﾞ", "家具No."].join("\t"));
+    KOKO_SLOTS.forEach(function(s){ var f = kokoGet(s[0]); L.push([s[0], s[1], f ? f.name : "", f ? (zero ? f.attrs.join("・") : kokoHitText(f, ps)) : "", f ? kokoRecipe(f) : "", f && f.size !== null ? f.size : "", f ? f.no : ""].join("\t")); });
+    L.push("");
+    var head = ["手順", "すること"].concat(zero ? [] : ["住処の中の家具"]).concat(["おもちゃ", "かざりつけ", "きゅうけい", "わかること"]);
+    ps.forEach(function(p){ head.push(p.label + "の見こみ"); head.push(p.label + "の結果"); });
+    L.push(head.join("\t"));
+    kokoSteps().forEach(function(t){
+      var row = [t[0], t[1]].concat(zero ? [] : [t[2]]).concat([t[3], t[4], t[5], t[6]]);
+      ps.forEach(function(p){ row.push(t[7](p)); row.push(""); });
+      L.push(row.join("\t"));
+    });
+    return L.join("\r\n") + "\r\n";
+  }
+  // ---------- 7のつづき：No.の範囲で、好物が似たポケモンを自動でグループに分ける(0つ完全不一致) ----------
+  // 2026年10月20日に追加。グループの中の全員の「好物」「苦手」の属性を1つももたない家具を選ぶ。きゅうけいは、全員が使えるサイズ(グループのいちばん大きいサイズ以上)だけ。
+  // 分け方：まだ残っているポケモンを1匹ずつ「はじめの1匹」にして、家具がそろうままで足せるポケモンを足していき(足したあとに使える家具がいちばん多く残るものから)、いちばん大きいグループを取り出す。これをくり返す。
+  // まずレシピありの家具だけで分け、入れなかったポケモンは、レシピなしもふくめて分ける。それでも、使えるサイズのきゅうけいがないポケモンは、きゅうけいなしで分ける(きゅうけいの上限は全員1なので、おもちゃ・かざりつけの上限は調べられる)。
+  var KG = { res: null, attr: {} };
+  function kgBit(a){ if (!(a in KG.attr)) KG.attr[a] = Object.keys(KG.attr).length; return KG.attr[a]; }
+  function kgMask(list){ var m = [0, 0, 0]; list.forEach(function(a){ var b = kgBit(a); m[b >> 5] |= (1 << (b & 31)); }); return m; }
+  function kgOr(a, b){ return [a[0] | b[0], a[1] | b[1], a[2] | b[2]]; }
+  function kgHit(a, b){ return (a[0] & b[0]) || (a[1] & b[1]) || (a[2] & b[2]); }
+  function kgFur(){
+    return koko.fur.filter(function(f){ return !f.env.length && ["きゅうけい", "かざりつけ", "おもちゃ"].indexOf(f.usage) >= 0; }).map(function(f){ return { f: f, m: kgMask(f.attrs) }; });
+  }
+  function kgCounts(FU, m, big, rec){
+    var c = { k: 0, a: 0, x: 0 };
+    FU.forEach(function(F){
+      if (rec && !F.f.recipe) return;
+      if (kgHit(F.m, m)) return;
+      if (F.f.usage === "きゅうけい"){ if (F.f.size !== null && F.f.size >= big) c.k++; }
+      else if (F.f.usage === "かざりつけ") c.a++; else c.x++;
+    });
+    return c;
+  }
+  function kgOk(c, bed){ return (!bed || c.k >= 1) && c.a >= 3 && c.x >= 2; }
+  function kgGroup(FU, ps, rec, bed){
+    var left = ps.filter(function(p){ return kgOk(kgCounts(FU, p.km, p.sz, rec), bed); });
+    var bad = ps.filter(function(p){ return left.indexOf(p) < 0; }), groups = [];
+    while (left.length){
+      var best = null;
+      left.forEach(function(s){
+        var g = [s], m = s.km, big = s.sz;
+        for (;;){
+          var bc = null;
+          left.forEach(function(c){
+            if (g.indexOf(c) >= 0) return;
+            var m2 = kgOr(m, c.km), b2 = Math.max(big, c.sz), cn = kgCounts(FU, m2, b2, rec);
+            if (!kgOk(cn, bed)) return;
+            var sc = (bed ? cn.k : 0) + cn.a + cn.x;
+            if (!bc || sc > bc.sc) bc = { sc: sc, c: c, m: m2, big: b2 };
+          });
+          if (!bc) break;
+          g.push(bc.c); m = bc.m; big = bc.big;
+        }
+        var cn = kgCounts(FU, m, big, rec), sc = (bed ? cn.k : 0) + cn.a + cn.x;
+        if (!best || g.length > best.mem.length || (g.length === best.mem.length && sc > best.sc)) best = { mem: g, m: m, big: big, sc: sc };
+      });
+      groups.push({ mem: best.mem, m: best.m, big: best.big, rec: rec, bed: bed });
+      left = left.filter(function(p){ return best.mem.indexOf(p) < 0; });
+    }
+    return { groups: groups, bad: bad };
+  }
+  function kgPick(FU, G){
+    var out = {};
+    [["きゅうけい", 1], ["かざりつけ", 3], ["おもちゃ", 2]].forEach(function(u){
+      if (u[0] === "きゅうけい" && !G.bed){ out[u[0]] = []; return; }
+      var L = FU.filter(function(F){ return F.f.usage === u[0] && (!G.rec || F.f.recipe) && !kgHit(F.m, G.m) && (u[0] !== "きゅうけい" || (F.f.size !== null && F.f.size >= G.big)); }).map(function(F){ return F.f; });
+      L.sort(function(a, b){
+        var ea = a.ease === null ? -1 : a.ease, eb = b.ease === null ? -1 : b.ease, sa = a.size === null ? 99 : a.size, sb = b.size === null ? 99 : b.size;
+        return (b.recipe - a.recipe) || (eb - ea) || (u[0] === "きゅうけい" ? (sb - sa) : (sa - sb)) || ((parseFloat(a.no) || 99999) - (parseFloat(b.no) || 99999));
+      });
+      out[u[0]] = L.slice(0, u[1]);
+    });
+    return out;
+  }
+  function kgRun(){
+    if (!koko.pok.length) return;
+    var lo = parseFloat(nk($("kgFrom").value)), hi = parseFloat(nk($("kgTo").value));
+    if (isNaN(lo) || isNaN(hi) || lo > hi){ setStatus("stG", "ng", "No.の範囲を、数字で入れてください(はじめのNo.は、おわりのNo.より小さく)。"); return; }
+    var ps = koko.pok.filter(function(p){ var n = parseFloat(p.no); return !isNaN(n) && n >= lo && n <= hi && p.live !== "×"; });
+    if (!ps.length){ setStatus("stG", "ng", "その範囲に、ポケモンがいません。"); return; }
+    if (ps.length > 150){ setStatus("stG", "ng", "その範囲のポケモンが " + ps.length + " 匹います。時間がかかるので、150匹までにしてください。"); return; }
+    setStatus("stG", "", "グループに分けています…");
+    setTimeout(function(){
+      var FU = kgFur();
+      ps.forEach(function(p){ p.km = kgMask(p.likes.concat(p.dislikes)); p.sz = p.size || 1; });
+      var A = kgGroup(FU, ps, true, true), B = kgGroup(FU, A.bad, false, true), C = kgGroup(FU, B.bad, true, false), E = kgGroup(FU, C.bad, false, false);
+      var groups = A.groups.concat(B.groups, C.groups, E.groups);
+      groups.forEach(function(G){ G.set = kgPick(FU, G); G.mem.sort(function(a, b){ return parseFloat(a.no) - parseFloat(b.no); }); });
+      KG.res = { lo: lo, hi: hi, n: ps.length, groups: groups, bad: E.bad };
+      kgRender();
+    }, 30);
+  }
+  function kgRender(){
+    var R = KG.res, h = [];
+    h.push('<p>No.' + esc(R.lo) + "〜" + esc(R.hi) + "：" + R.n + " 匹 → <b>" + R.groups.length + " グループ</b>" + (R.bad.length ? "(家具がそろわないポケモン " + R.bad.length + " 匹)" : "") + "</p>");
+    h.push('<p class="muted">調べ方は、上の「0つ完全不一致」と同じです：グループの家具を、K → X → Y → A → B → C の順に1つずつ置き、置くたびにリアクションを見ます。リアクションしたおもちゃの数が「おもちゃ上限」、かざりつけの数が「かざりつけ上限」です(2つを足すと3)。家の中には、ほかの おもちゃ・かざりつけ・きゅうけいを置きません。</p>');
+    R.groups.forEach(function(G, gi){
+      var tags = (G.rec ? "レシピありだけ" : "レシピなしもふくむ") + (G.bed ? "" : "・きゅうけいなし");
+      h.push('<h3 style="font-family:var(--font-head);font-size:16px;margin:16px 0 4px;">グループ' + (gi + 1) + "(" + G.mem.length + " 匹・" + tags + ")</h3>");
+      if (!G.bed) h.push('<p class="muted">このグループのポケモンが使えるサイズ(' + G.big + 'マス以上)で、好物に1つも一致しないきゅうけいがないため、きゅうけいは置きません(きゅうけいの上限は全員1なので、おもちゃ・かざりつけの上限は調べられます)。</p>');
+      h.push('<div class="koko-wrap"><table class="koko-t"><tr><th>記号</th><th>用途</th><th>家具名</th><th>属性</th><th>レシピ・作りやすさ</th><th>ｻｲｽﾞ</th><th>家具No.</th></tr>');
+      [["K", "きゅうけい", 0], ["A", "かざりつけ", 0], ["B", "かざりつけ", 1], ["C", "かざりつけ", 2], ["X", "おもちゃ", 0], ["Y", "おもちゃ", 1]].forEach(function(s){
+        var f = G.set[s[1]][s[2]];
+        if (!f){ if (s[0] === "K" && !G.bed) h.push('<tr><td class="mark">K</td><td class="c">きゅうけい</td><td colspan="5" class="muted">(置かない)</td></tr>'); return; }
+        h.push('<tr><td class="mark">' + s[0] + '</td><td class="c">' + s[1] + "</td><td>" + esc(f.name) + "</td><td>" + esc(f.attrs.join("・")) + '</td><td class="c">' + esc(kokoRecipe(f)) + '</td><td class="c">' + esc(f.size === null ? "" : f.size) + '</td><td class="c">' + esc(f.no) + "</td></tr>");
+      });
+      h.push("</table></div>");
+      h.push('<div class="koko-wrap"><table class="koko-t"><tr><th>ポケモン</th><th>ｻｲｽﾞ</th><th>好物</th><th>苦手</th><th>Excel の上限(リアクションの見こみ)</th><th>結果</th></tr>');
+      G.mem.forEach(function(p){
+        h.push("<tr><td>" + esc(p.label) + '</td><td class="c">' + esc(p.size === null ? "" : p.size) + "</td><td>" + esc(p.likes.join("・")) + "</td><td>" + esc(p.dislikes.join("・") || "(なし)") + '</td><td class="c">' + esc(kokoCapText(p) || "(空欄)") + "</td><td></td></tr>");
+      });
+      h.push("</table></div>");
+    });
+    if (R.bad.length) h.push('<div class="box warn"><h3>家具がそろわないポケモン</h3>' + esc(R.bad.map(function(p){ return p.label; }).join("、")) + "：好物にも苦手にも当たらない かざりつけ3つ・おもちゃ2つが、そろいません。</div>");
+    $("kgOut").innerHTML = h.join("");
+    $("kgCopy").disabled = false;
+    setStatus("stG", "ok", R.n + " 匹を、" + R.groups.length + " グループに分けました。");
+  }
+  function kgTSV(){
+    var R = KG.res, L = [];
+    L.push(["No.の範囲", R.lo + "〜" + R.hi, "匹数", R.n, "グループ数", R.groups.length].join("\t"));
+    R.groups.forEach(function(G, gi){
+      L.push("");
+      L.push(["グループ" + (gi + 1), G.mem.length + "匹", (G.rec ? "レシピありだけ" : "レシピなしもふくむ") + (G.bed ? "" : "・きゅうけいなし")].join("\t"));
+      L.push(["記号", "用途", "家具名", "属性", "レシピ・作りやすさ", "ｻｲｽﾞ", "家具No."].join("\t"));
+      [["K", "きゅうけい", 0], ["A", "かざりつけ", 0], ["B", "かざりつけ", 1], ["C", "かざりつけ", 2], ["X", "おもちゃ", 0], ["Y", "おもちゃ", 1]].forEach(function(s){
+        var f = G.set[s[1]][s[2]];
+        L.push(f ? [s[0], s[1], f.name, f.attrs.join("・"), kokoRecipe(f), f.size === null ? "" : f.size, f.no].join("\t") : [s[0], s[1], "(置かない)"].join("\t"));
+      });
+      L.push(["ポケモン", "ｻｲｽﾞ", "好物", "苦手", "Excelの上限", "おもちゃのリアクション数", "かざりつけのリアクション数"].join("\t"));
+      G.mem.forEach(function(p){ L.push([p.label, p.size === null ? "" : p.size, p.likes.join("・"), p.dislikes.join("・"), kokoCapText(p), "", ""].join("\t")); });
+    });
+    if (R.bad.length){ L.push(""); L.push(["家具がそろわないポケモン", R.bad.map(function(p){ return p.label; }).join("、")].join("\t")); }
+    return L.join("\r\n") + "\r\n";
+  }
+  $("kgRun").addEventListener("click", kgRun);
+  $("kgCopy").addEventListener("click", function(){
+    if (!KG.res) return;
+    copyText(kgTSV()).then(function(ok){ setStatus("stG", ok ? "ok" : "ng", ok ? "グループごとの家具とポケモンを、コピーしました。Excel のセルをクリックして、<kbd>Ctrl</kbd> キーを押しながら <kbd>V</kbd> キーを押すと、貼り付けられます。" : "コピーできませんでした。もう一度、ボタンをクリックしてください。"); });
+  });
+
+  $("kokoRun").addEventListener("click", kokoRun);
+  $("kokoPick").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.tagName === "INPUT" && !$("kokoRun").disabled) kokoRun(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="kokoMode"]'), function(r){ r.addEventListener("change", function(){ if (koko.res) kokoRun(); }); });
+  $("kokoOut").addEventListener("change", function(e){
+    var s = e.target && e.target.getAttribute ? e.target.getAttribute("data-slot") : null;
+    if (!s || !koko.res) return;
+    koko.res.sel[s] = e.target.value; kokoRender();
+  });
+  $("kokoCopy").addEventListener("click", function(){
+    if (!koko.res) return;
+    copyText(kokoTSV()).then(function(ok){ setStatus("stK", ok ? "ok" : "ng", ok ? "家具の表と手順を、コピーしました。Excel のセルをクリックして、<kbd>Ctrl</kbd> キーを押しながら <kbd>V</kbd> キーを押すと、貼り付けられます。" : "コピーできませんでした。もう一度、ボタンをクリックしてください。"); });
+  });
+  kokoLoad();
 
   $("convert").addEventListener("click", function(){ if (canConvert()) run(); });
   $("reset").addEventListener("click", function(){ location.reload(); });
