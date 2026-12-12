@@ -126,6 +126,12 @@
   button.mini{font-size:12px;padding:2px 8px;margin:4px 0 0;min-height:0;}
   /* 7. おもちゃ上限・かざりつけ上限の検証用の家具を選ぶ */
   .card.koko h2 .no{background:var(--accent);}
+  /* 「8」ぽこあレシピチェッカー(2026年12月12日に追加)の色：ピンク */
+  .card.recipe h2 .no{background:#D9628A;}
+  .card.recipe{border-color:#F6D3DF;}
+  button.recipe{background:#D9628A;border-color:#D9628A;}
+  button.recipe:hover{background:#B9476F;}
+  button.recipe:disabled{background:#C9C2B2;border-color:#C9C2B2;color:#fff;cursor:not-allowed;}
   .card.koko{border-color:var(--accent-soft);}
   .koko-pick{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;margin:10px 0;max-width:620px;}
   .koko-pick label{font-weight:700;white-space:nowrap;}
@@ -145,7 +151,7 @@
 <body>
 <div class="wrap">
   <h1>ツールデータ変換</h1>
-  <p class="lead">Excel(<code>ぽこあマスタデータ.xlsx</code>)から、<code>data.js</code>(ポケモン・家具・施設)、<code>lang.js</code>(翻訳)、<code>index.html</code>(お知らせ・このツールについて・使い方・Q&amp;A・検証の表)を、作り直すページです。足した分・変わった分を、表示して確かめられます。ファイルを選んだだけでは、何も始まりません。「変換する」ボタンを押したときに、はじめて変換します。このページは、あなたのパソコンの中だけで動きます(データは、どこにも送られません。Claude も使いません)。「6」では、ゲーム画面のスクショから、家具の訳を取り出せます(「6」だけは、文字を読むためのプログラムとデータを、インターネットから読み込みます。画像は、どこにも送りません)。いちばん下の「7」では、ポケモンのおもちゃ上限・かざりつけ上限を調べるための家具を、選べます。</p>
+  <p class="lead">Excel(<code>ぽこあマスタデータ.xlsx</code>)から、<code>data.js</code>(ポケモン・家具・施設)、<code>lang.js</code>(翻訳)、<code>index.html</code>(お知らせ・このツールについて・使い方・Q&amp;A・検証の表)を、作り直すページです。足した分・変わった分を、表示して確かめられます。ファイルを選んだだけでは、何も始まりません。「変換する」ボタンを押したときに、はじめて変換します。このページは、あなたのパソコンの中だけで動きます(データは、どこにも送られません。Claude も使いません)。「6」では、ゲーム画面のスクショから、家具の訳を取り出せます(「6」だけは、文字を読むためのプログラムとデータを、インターネットから読み込みます。画像は、どこにも送りません)。「7」では、ポケモンのおもちゃ上限・かざりつけ上限を調べるための家具を、選べます。いちばん下の「8」では、ぽこあレシピチェッカーの <code>recipe_data.js</code>(レシピの一覧)を、レシピの Excel から作り直せます。</p>
 
   <div class="card">
     <h2>はじめに(先にやっておくこと)</h2>
@@ -360,6 +366,54 @@
     <div class="row"><button id="kokoRun" type="button" disabled>家具を選ぶ</button><button id="kokoCopy" class="sub" type="button" disabled>結果をコピーする</button></div>
     <div class="status" id="stK">上の「1」で、Excel を選ぶと、ポケモンを選べるようになります。</div>
     <div id="kokoOut" class="koko-out"></div>
+  </div>
+
+  <!-- 「8」ぽこあレシピチェッカーの recipe_data.js を作り直す(2026年12月12日に追加)。
+       「1」〜「7」とは別に、レシピのExcel(未取得レシピ管理リスト)と recipe_data.js だけを使う。 -->
+  <div class="card recipe" id="cardR">
+    <h2><span class="no">8</span>ぽこあレシピチェッカーの recipe_data.js を作り直す</h2>
+    <p>レシピの Excel(<code>未取得レシピ管理リストVer3.0.xlsx</code>)の「レシピ」シートから、ぽこあレシピチェッカー(<code>recipe.html</code>)が使う、レシピの一覧のファイル(<code>recipe_data.js</code>)を作り直します。上の「1」〜「7」とは関係なく、ここだけで使えます。</p>
+    <ol>
+      <li>Excel で <code>未取得レシピ管理リストVer3.0.xlsx</code> を開いているときは、<kbd>Ctrl</kbd> キーを押しながら <kbd>S</kbd> キーを押して、保存しておきます。</li>
+      <li>いまの <code>recipe_data.js</code> のバックアップを、<code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール\BU</code> フォルダに取っておきます。</li>
+      <li>下の「レシピの Excel を選ぶ」ボタンをクリックして、<code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール\その他のリスト</code> フォルダの <code>未取得レシピ管理リストVer3.0.xlsx</code> を選びます。</li>
+      <li>「recipe_data.js を選ぶ」ボタンをクリックして、<code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール\ぽこあ最適施設診断ツール</code> フォルダの <code>recipe_data.js</code> を選びます(いまの内容と見比べるためと、五十音順の読みの表〔<code>RECIPE_YOMI</code>〕を、そのまま残すためです)。</li>
+      <li>「レシピを変換する」ボタンをクリックします。下に、足されるレシピ・消えるレシピなどが出ます。</li>
+      <li>内容を確かめてから、「新しい recipe_data.js を、ファイルとして保存する」ボタンをクリックし、下の「保存したあとの手順」で、ファイルを入れかえます。</li>
+    </ol>
+    <div class="files">
+      <button id="pickRX" class="recipe" type="button">レシピの Excel を選ぶ</button><div class="status" id="stRX">まだ、選ばれていません。<span class="muted">(<code>その他のリスト</code> フォルダの <code>未取得レシピ管理リストVer3.0.xlsx</code>)</span></div>
+      <button id="pickRJ" class="recipe" type="button">recipe_data.js を選ぶ</button><div class="status" id="stRJ">まだ、選ばれていません。<span class="muted">(<code>ぽこあ最適施設診断ツール</code> フォルダの <code>recipe_data.js</code>)</span></div>
+    </div>
+    <input type="file" id="fileRX" accept=".xlsx,.xlsm">
+    <input type="file" id="fileRJ" accept=".js,text/javascript">
+    <p class="muted">2つのファイルを、エクスプローラーから、このページの上までドラッグして放しても、選べます(名前に「レシピ」が入った Excel と、<code>recipe_data.js</code> は、ここに入ります)。<code>recipe_data.js</code> を選ばなくても変換できますが、そのときは、見比べができず、読みの表は、はじめの形になります。</p>
+    <div class="row"><button id="convR" class="recipe" type="button" disabled>レシピを変換する</button></div>
+    <div class="status" id="stRC">レシピの Excel を選ぶと、ボタンが押せるようになります。</div>
+    <div id="resultR"></div>
+    <div id="confR" class="hidden"><label class="chk"><input type="checkbox" id="chkR"><span>上の「消えるレシピ」を確かめました。消えて、かまいません(消えたレシピの「済」の記録も、使われなくなります)。</span></label></div>
+    <div class="row"><button id="dlR" class="recipe" type="button" disabled>新しい recipe_data.js を、ファイルとして保存する</button></div>
+    <div class="status" id="stRS">「レシピを変換する」ボタンを押すと、ボタンが押せるようになります。</div>
+    <h3 style="font-family:var(--font-head);font-size:16px;margin:14px 0 4px;">保存したあとの手順</h3>
+    <ol>
+      <li>エクスプローラーで、ダウンロードのフォルダ(<code>C:\Users\Owner\Downloads</code>)を開きます。</li>
+      <li>いま保存された <code>recipe_data.js</code> を、左ボタンで1回クリックして、<kbd>Ctrl</kbd> キーを押しながら <kbd>X</kbd> キーを押します(切り取り)。</li>
+      <li>エクスプローラーで、<code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール\ぽこあ最適施設診断ツール</code> フォルダを開きます。</li>
+      <li>ファイルが並んでいるところの、何もないところを、左ボタンで1回クリックして、<kbd>Ctrl</kbd> キーを押しながら <kbd>V</kbd> キーを押します(貼り付け)。</li>
+      <li>「ファイルの置換またはスキップ」という窓が出るので、「ファイルを置き換える」をクリックします。</li>
+      <li>同じフォルダの <code>recipe.html</code> をダブルクリックして、ブラウザで開き、レシピの数が正しいかを確かめます。</li>
+    </ol>
+    <p class="muted">保存されたファイルの名前が、<code>recipe_data (1).js</code> のようになっているときは、ダウンロードのフォルダに、前の <code>recipe_data.js</code> が残っています。古いほうを削除してから、<code>recipe_data (1).js</code> を右クリック →「名前の変更」で、<code>recipe_data.js</code> に直してください。</p>
+    <details class="alt"><summary>ファイルとして保存できないとき(メモ帳に貼り付ける方法)</summary>
+      <div class="row"><button class="sub" id="copyR" type="button" disabled>新しい recipe_data.js の中身を、コピーする</button></div>
+      <ol>
+        <li>上の「新しい recipe_data.js の中身を、コピーする」ボタンをクリックします。</li>
+        <li><code>C:\Users\Owner\Downloads\求職活動\PP\01_マスタデータ・ツール\ぽこあ最適施設診断ツール</code> フォルダの <code>recipe_data.js</code> を右クリックして、「プログラムから開く」→「メモ帳」をクリックします。</li>
+        <li>メモ帳の中をクリックして、<kbd>Ctrl</kbd> + <kbd>A</kbd>(全部選ぶ)→ <kbd>Ctrl</kbd> + <kbd>V</kbd>(貼り付け)の順に押します。</li>
+        <li>いちばん上の行に、「ぽこあレシピチェッカー(recipe.html)のレシピ一覧」と書いてあることを確かめます。</li>
+        <li><kbd>Ctrl</kbd> + <kbd>S</kbd>(保存)を押して、メモ帳を閉じます。</li>
+      </ol>
+    </details>
   </div>
 </div>
 
@@ -1563,6 +1617,9 @@
     var jobs = [], other = [], imgs = [], wasDone = state.done;
     Array.prototype.forEach.call(files, function(f){
       if (!forced && isImg(f)) imgs.push(f);
+      // 「8」(ぽこあレシピチェッカー)のファイル：名前に「レシピ」が入った Excel と、recipe_data.js
+      else if (!forced && /\.xls[xm]$/i.test(f.name) && /レシピ/.test(f.name)) rcpSetX(f).then(function(){ $("cardR").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      else if (!forced && /^recipe_data.*\.js$/i.test(f.name)) rcpSetJ(f).then(function(){ $("cardR").scrollIntoView({ behavior: "smooth", block: "start" }); });
       else if (forced === "x" || (!forced && /\.xls[xm]$/i.test(f.name))) jobs.push(setX(f));
       else if (forced === "i" || (!forced && /\.html?$/i.test(f.name))) jobs.push(setHtml(f, forced).then(function(r){ if (r === "unknown") other.push(f.name); }));
       else if (forced || /\.js$/i.test(f.name)) jobs.push(setJs(f, forced).then(function(r){ if (r === "unknown") other.push(f.name); }));
@@ -3131,6 +3188,216 @@
 
   $("convert").addEventListener("click", function(){ if (canConvert()) run(); });
   $("reset").addEventListener("click", function(){ location.reload(); });
+
+  // ---------- 8. ぽこあレシピチェッカーの recipe_data.js を作り直す(2026年12月12日に追加) ----------
+  // レシピの Excel の「レシピ」シート(見出し：レシピ名・Ver.・列1〔種類〕・No.)から、recipe_data.js の RECIPES の一覧を作る。
+  // いまの recipe_data.js を選んだときは、「const RECIPES = [」より上(説明と RECIPE_YOMI)を、1文字も変えずに残す。
+  var RCP_GROUPS = ["無印", "ブクブク", "ドキドキ"];
+  var RCP_HEAD = [
+    "// ===== ぽこあレシピチェッカー(recipe.html)のレシピ一覧 =====",
+    "// もとのデータ：01_マスタデータ・ツール\\その他のリスト\\未取得レシピ管理リストVer3.0.xlsx の「レシピ」シート",
+    "// このファイルは、変換ページ(ツールデータ変換HTML フォルダの index.html)の「8」で作り直す(手で直さずに、Excel を直す)。",
+    "//   g    = 種類(「無印」「ブクブク」「ドキドキ」。Excelの「列1」の列。空の行は「無印」)",
+    "//   no   = Excelの「No.」(種類ごとの番号。「種類順」の並び順に使う)",
+    "//   name = レシピ名",
+    "//   v    = Excelの「Ver.」(「Ver.順」の並び替えは、まだ使っていない。将来のために残している)",
+    "// ・取得状況(済・未)は、「種類」と「レシピ名」の組み合わせで、ブラウザに保存している(全角・半角のちがいは、同じレシピとして扱う)。",
+    "//   レシピ名を書きかえると(全角・半角のちがいだけのときを除く)、そのレシピの取得状況は「未」に戻るので、注意すること。",
+    "// ・同じ種類の中に、同じ名前のレシピが2つあるときは、2つ目以降を「名前#2」のように区別して保存する。",
+    "",
+    "// 五十音順で並べるときに、漢字を読みに置きかえる表(漢字の入ったレシピが増えたら、ここに足す)",
+    "// 長い言葉を先に置きかえるので、順番は気にしなくてよい。",
+    "// (漢字のほかに、英字で始まるレシピも、ここで読みに置きかえる。例：CD → しーでぃー)",
+    "const RECIPE_YOMI = {",
+    "  \"CD\": \"しーでぃー\",",
+    "  \"冷蔵庫\": \"れいぞうこ\",",
+    "  \"入り\": \"いり\",",
+    "  \"木\": \"き\"",
+    "};",
+    ""
+  ].join("\n") + "\n";
+  var rcp = { x: null, j: null, out: null };
+  function rcpReadXlsx(file){
+    return file.arrayBuffer().then(function(buf){
+      var z = unzip(buf);
+      return Promise.all([z.text("xl/workbook.xml"), z.text("xl/_rels/workbook.xml.rels"), z.has("xl/sharedStrings.xml") ? z.text("xl/sharedStrings.xml") : Promise.resolve("")]).then(function(r){
+        var rels = {}, shared = [], names = [], path = null;
+        Array.prototype.forEach.call(xml(r[1]).getElementsByTagNameNS("*", "Relationship"), function(e){ rels[e.getAttribute("Id")] = e.getAttribute("Target"); });
+        if (r[2]) Array.prototype.forEach.call(xml(r[2]).getElementsByTagNameNS("*", "si"), function(si){ shared.push(siText(si)); });
+        Array.prototype.forEach.call(xml(r[0]).getElementsByTagNameNS("*", "sheet"), function(sh){
+          var name = sh.getAttribute("name"), rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id"), tg = rels[rid];
+          names.push(name);
+          if (tg && nk(name) === nk("レシピ")) path = tg.charAt(0) === "/" ? tg.slice(1) : "xl/" + tg;
+        });
+        if (!path) return { names: names, rows: null };
+        return z.text(path).then(function(t){ return { names: names, rows: parseSheet(t, shared) }; });
+      });
+    });
+  }
+  // recipe_data.js の中の、RECIPES の一覧と、RECIPE_YOMI を読む
+  function rcpParseJs(t){
+    var i = t.search(/^const RECIPES = \[\s*$/m);
+    if (i < 0) return null;
+    var list = [], yomi = {}, m, re = /^\s*\{g:("(?:[^"\\]|\\.)*"), no:(-?[\d.]+), name:("(?:[^"\\]|\\.)*"), v:("(?:[^"\\]|\\.)*"|null)\},?\s*$/gm;
+    var body = t.slice(i);
+    while ((m = re.exec(body))) list.push({ g: JSON.parse(m[1]), no: Number(m[2]), name: JSON.parse(m[3]), v: JSON.parse(m[4]) });
+    var ym = t.slice(0, i).match(/const RECIPE_YOMI = \{([\s\S]*?)\};/);
+    if (ym){ var re2 = /("(?:[^"\\]|\\.)*")\s*:\s*("(?:[^"\\]|\\.)*")/g; while ((m = re2.exec(ym[1]))) yomi[JSON.parse(m[1])] = JSON.parse(m[2]); }
+    return { head: t.slice(0, i), list: list, yomi: yomi };
+  }
+  // 保存の目印(recipe.html と同じ。「種類|レシピ名」。全角・半角のちがいは、同じレシピとして扱う)
+  function rcpKeys(list){
+    var seen = {};
+    return list.map(function(r){ var b = r.g + "|" + nk(r.name); seen[b] = (seen[b] || 0) + 1; return seen[b] > 1 ? b + "#" + seen[b] : b; });
+  }
+  function rcpLine(r){ return "  {g:" + JSON.stringify(r.g) + ", no:" + r.no + ", name:" + JSON.stringify(r.name) + ", v:" + (r.v === null ? "null" : JSON.stringify(r.v)) + "},"; }
+  function rcpUpdate(){
+    $("convR").disabled = !rcp.x;
+    var o = rcp.out, can = !!(o && o.text && (!o.removed.length || $("chkR").checked));
+    $("confR").classList.toggle("hidden", !(o && o.text && o.removed.length));
+    $("dlR").disabled = !can; $("copyR").disabled = !can;
+  }
+  function rcpClear(msg){
+    rcp.out = null; $("chkR").checked = false; $("resultR").innerHTML = "";
+    setStatus("stRS", "", "「レシピを変換する」ボタンを押すと、ボタンが押せるようになります。");
+    if (msg) setStatus("stRC", "", msg);
+    rcpUpdate();
+  }
+  function rcpSetX(f){
+    setStatus("stRX", "", "読み込んでいます…");
+    return rcpReadXlsx(f).then(function(b){
+      if (!b.rows){ rcp.x = null; setStatus("stRX", "ng", "「" + esc(f.name) + "」に、「レシピ」シートが見つかりません(シート：" + esc(b.names.join("・")) + ")。未取得レシピ管理リストの Excel を選んでいるか、確かめてください。"); return; }
+      rcp.x = { file: f, rows: b.rows, size0: f.size, mod0: f.lastModified };
+      setStatus("stRX", "ok", "読み込みました：「" + esc(f.name) + "」(最後に保存した日時：" + esc(when(f)) + ")");
+    }).catch(function(e){
+      rcp.x = null;
+      setStatus("stRX", "ng", e && e.message === "old-browser" ? "このブラウザでは、Excel ファイルを読めません。新しい Chrome か Edge で、このページを開いてください。" : "「" + esc(f.name) + "」を、Excel ファイルとして読めませんでした。");
+    }).then(function(){ rcpClear(rcp.x ? "「レシピを変換する」ボタンを押してください。" : "レシピの Excel を選ぶと、ボタンが押せるようになります。"); });
+  }
+  function rcpSetJ(f){
+    return f.text().then(function(t){
+      t = t.replace(/^\uFEFF/, "");
+      var P = rcpParseJs(t);
+      if (!P){ rcp.j = null; setStatus("stRJ", "ng", "「" + esc(f.name) + "」は、recipe_data.js ではないようです(「const RECIPES = [」の行が、見つかりません)。選び直してください。"); }
+      else { rcp.j = { file: f, text: t, parsed: P }; setStatus("stRJ", "ok", "読み込みました：「" + esc(f.name) + "」(最後に保存した日時：" + esc(when(f)) + "。レシピ " + P.list.length + " 件)"); }
+      rcpClear(rcp.x ? "「レシピを変換する」ボタンを押してください。" : "");
+    });
+  }
+  function rcpConvert(){
+    var errs = [], warns = [], skipped = [], list = [];
+    var t = table(rcp.x.rows, "レシピ名");
+    if (!t) errs.push("「レシピ」シートに、「レシピ名」という見出しが見つかりません。");
+    var gHead = t && (t.head.indexOf(nk("列1")) >= 0 ? "列1" : (t.head.indexOf(nk("種類")) >= 0 ? "種類" : null));
+    if (t && !gHead) errs.push("「レシピ」シートに、種類の列(見出し「列1」か「種類」)が見つかりません。");
+    if (t && t.head.indexOf(nk("No.")) < 0) errs.push("「レシピ」シートに、「No.」という見出しが見つかりません。");
+    if (!errs.length){
+      var hasV = t.head.indexOf(nk("Ver.")) >= 0, seenName = {}, seenNo = {};
+      if (!hasV) warns.push("「レシピ」シートに「Ver.」の列がないので、Ver. は空(null)にしました。");
+      t.recs.forEach(function(r){
+        var name = S(g(r, "レシピ名")); if (!name) return;
+        var gr = S(g(r, gHead)) || "無印", no = num(g(r, "No.")), v = hasV ? (S(g(r, "Ver.")) || null) : null;
+        if (RCP_GROUPS.indexOf(gr) < 0){ skipped.push("「" + name + "」：種類の書き方(" + gr + ")。「無印」「ブクブク」「ドキドキ」のどれか(空は無印)にしてください。"); return; }
+        if (typeof no !== "number" || !isFinite(no)){ skipped.push(gr + "の「" + name + "」：No. が数字ではありません。"); return; }
+        var kn = gr + "|" + nk(name), ko = gr + "|" + no;
+        if (seenName[kn]) warns.push(gr + "に、同じ名前のレシピが2つ以上あります：「" + name + "」(ツールでは、別々のレシピとして扱います。打ちまちがいでないか、確かめてください)。");
+        if (seenNo[ko]) warns.push(gr + "に、同じ No. のレシピがあります：No." + no + "(「" + seenNo[ko] + "」と「" + name + "」)。");
+        seenName[kn] = true; seenNo[ko] = name;
+        list.push({ g: gr, no: no, name: name, v: v });
+      });
+      if (!list.length) errs.push("「レシピ」シートに、レシピが1件もありません。");
+      RCP_GROUPS.forEach(function(gr){
+        var ns = list.filter(function(r){ return r.g === gr; }).map(function(r){ return r.no; }), mx = Math.max.apply(null, ns.concat([0])), miss = [], k;
+        for (k = 1; k <= mx; k++) if (ns.indexOf(k) < 0) miss.push(k);
+        if (miss.length) warns.push(gr + "の No. に、抜けがあります：" + miss.slice(0, 20).join("・") + (miss.length > 20 ? " ほか" : "") + "(このままでも動きます)。");
+      });
+    }
+    var P = rcp.j ? rcp.j.parsed : null, head = P ? P.head : RCP_HEAD, yomi = P ? P.yomi : { "CD": "しーでぃー", "冷蔵庫": "れいぞうこ", "入り": "いり", "木": "き" };
+    var html = "";
+    if (errs.length){
+      html = '<div class="box err"><h3>直すところが、あります</h3>' + ul(errs) + "<p>Excel を直して保存してから、レシピの Excel を選び直して、もう一度「レシピを変換する」ボタンを押してください。</p></div>";
+      rcp.out = null; $("resultR").innerHTML = html; setStatus("stRC", "ng", "変換できませんでした。"); rcpUpdate(); return;
+    }
+    // 五十音順の読みが足りないもの(漢字が残る、または英字・数字で始まる)
+    var pairs = Object.keys(yomi).sort(function(a, b){ return b.length - a.length; });
+    var noYomi = list.filter(function(r){
+      var s = nk(r.name); pairs.forEach(function(k){ s = s.split(k).join(yomi[k]); });
+      return /[\u4e00-\u9fff]/.test(s) || /^[A-Za-z0-9]/.test(s);
+    }).map(function(r){ return r.name; });
+    if (noYomi.length) warns.push("五十音順の読みが、登録されていない漢字・英字があります(このままでも動きますが、五十音順で、思わない場所に並びます。recipe_data.js の RECIPE_YOMI に足すと直ります)：" + noYomi.slice(0, 20).join("、") + (noYomi.length > 20 ? " ほか" : ""));
+    var text = head + "const RECIPES = [\n" + list.map(rcpLine).join("\n") + "\n];\n";
+    // いまの recipe_data.js と見比べる
+    var added = [], removed = [], changed = [], same = false;
+    if (P){
+      var nk1 = rcpKeys(P.list), nk2 = rcpKeys(list), oldMap = {}, newMap = {};
+      P.list.forEach(function(r, i){ oldMap[nk1[i]] = r; });
+      list.forEach(function(r, i){ newMap[nk2[i]] = r; });
+      list.forEach(function(r, i){ var o = oldMap[nk2[i]]; if (!o) added.push(r.g + "：" + r.name + "(No." + r.no + ")"); else if (o.no !== r.no || o.v !== r.v) changed.push(r.g + "：" + r.name + "(" + (o.no !== r.no ? "No." + o.no + " → No." + r.no : "") + (o.no !== r.no && o.v !== r.v ? "、" : "") + (o.v !== r.v ? "Ver. " + (o.v || "空") + " → " + (r.v || "空") : "") + ")"); });
+      P.list.forEach(function(r, i){ if (!newMap[nk1[i]]) removed.push(r.g + "：" + r.name + "(No." + r.no + ")"); });
+      same = rcp.j.text === text;
+    }
+    var rowsT = RCP_GROUPS.map(function(gr){
+      var a = P ? P.list.filter(function(r){ return r.g === gr; }).length : null, b = list.filter(function(r){ return r.g === gr; }).length;
+      return "<tr><td>" + gr + "</td><td>" + (a === null ? "－" : a) + "</td><td" + (a !== null && a !== b ? ' style="background:var(--warn-soft);font-weight:700;"' : "") + ">" + b + "</td></tr>";
+    }).join("");
+    html += '<div class="box info"><h3>まとめ</h3><table><tr><th>種類</th><th>いまの recipe_data.js</th><th>新しい recipe_data.js</th></tr>' + rowsT +
+      "<tr><td><b>合計</b></td><td>" + (P ? P.list.length : "－") + "</td><td><b>" + list.length + "</b></td></tr></table>" + (P ? "" : '<p class="muted">recipe_data.js を選んでいないので、見比べていません。</p>') + "</div>";
+    if (skipped.length) html += '<div class="box warn"><h3>入力が足りないので、入れないレシピ(' + skipped.length + " 件)</h3>" + ul(skipped, 200) + "</div>";
+    if (warns.length) html += '<div class="box warn"><h3>注意(確かめてください)</h3>' + ul(warns) + "</div>";
+    if (removed.length) html += '<div class="box err"><h3>消えるレシピ：' + removed.length + " 件</h3><p>いまの recipe_data.js にあって、Excel にないレシピです。名前を変えたときも、ここに出ます(名前を変えたレシピは、ツールで「未」に戻ります。全角・半角のちがいだけのときは、出ません)。</p>" + ul(removed, 200) + "</div>";
+    if (added.length) html += '<div class="box info"><h3>足されるレシピ：' + added.length + " 件</h3>" + ul(added, 200) + "</div>";
+    if (changed.length) html += '<div class="box info"><h3>No. か Ver. が変わるレシピ：' + changed.length + " 件</h3>" + ul(changed, 200) + "</div>";
+    if (same){
+      html += '<div class="box ok"><h3>recipe_data.js：変更は、ありません</h3><p>Excel の内容と、いまの recipe_data.js は、同じ内容です。入れかえる必要は、ありません。</p></div>';
+      rcp.out = null;
+    } else {
+      if (P && !added.length && !removed.length && !changed.length) html += '<div class="box info"><h3>レシピの並び順などが変わります</h3><p>足すもの・消すものは、ありませんが、並び順(Excel の行の順)などが変わります。</p></div>';
+      html += '<div class="box ok"><h3>新しい recipe_data.js が、できました(レシピ ' + list.length + " 件)</h3><p>" + (P ? "レシピの一覧ではない部分(説明と、読みの表 RECIPE_YOMI)は、1文字も変えていません。" : "") + "下のボタンで、保存してください。</p></div>";
+      rcp.out = { text: text, removed: removed };
+    }
+    $("resultR").innerHTML = html;
+    $("chkR").checked = false;
+    setStatus("stRC", "ok", "変換しました。下の結果を、確かめてください。");
+    setStatus("stRS", "", same ? "変更がないので、保存する必要は、ありません。" : (removed.length ? "「消えるレシピ」を確かめて、チェックを入れると、ボタンが押せるようになります。" : "ボタンを押して、保存してください。"));
+    rcpUpdate();
+  }
+  // 選んだあとで、ファイルが書きかわっていないかを確かめる
+  function rcpFresh(){
+    var x = rcp.x, j = rcp.j;
+    var a = x.file.slice(0, 16).arrayBuffer().then(function(){ return x.file.size === x.size0 && x.file.lastModified === x.mod0; }).catch(function(){ return false; });
+    var b = j ? j.file.text().then(function(t){ return t.replace(/^\uFEFF/, "") === j.text; }).catch(function(){ return false; }) : Promise.resolve(true);
+    return Promise.all([a, b]).then(function(r){ return !r[0] ? "レシピの Excel" : (!r[1] ? "recipe_data.js" : ""); });
+  }
+  function rcpGuard(fn){
+    if (!rcp.out || !rcp.out.text) return;
+    rcpFresh().then(function(stale){
+      if (stale){ setStatus("stRS", "ng", esc(stale) + " が、選んだあとで書きかわっています。もう一度、選び直して、「レシピを変換する」ボタンを押してください(古い内容で上書きしないためです)。"); return; }
+      fn(rcp.out.text);
+    });
+  }
+  $("pickRX").addEventListener("click", function(){ $("fileRX").value = ""; $("fileRX").click(); });
+  $("pickRJ").addEventListener("click", function(){ $("fileRJ").value = ""; $("fileRJ").click(); });
+  $("fileRX").addEventListener("change", function(e){ var f = e.target.files[0]; if (f) rcpSetX(f); });
+  $("fileRJ").addEventListener("change", function(e){ var f = e.target.files[0]; if (f) rcpSetJ(f); });
+  $("convR").addEventListener("click", function(){ if (rcp.x) rcpConvert(); });
+  $("chkR").addEventListener("change", rcpUpdate);
+  $("dlR").addEventListener("click", function(){
+    rcpGuard(function(text){
+      var el = document.createElement("a");
+      el.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+      el.download = "recipe_data.js"; document.body.appendChild(el); el.click(); document.body.removeChild(el);
+      setTimeout(function(){ URL.revokeObjectURL(el.href); }, 2000);
+      setStatus("stRS", "ok", "<b>新しい recipe_data.js</b> を、ダウンロードのフォルダに、保存しました(" + fmt(text.length) + " 文字)。下の「保存したあとの手順」で、<b>ぽこあ最適施設診断ツール</b> フォルダに移して、古い recipe_data.js と入れかえてください。");
+    });
+  });
+  $("copyR").addEventListener("click", function(){
+    rcpGuard(function(text){
+      copyText(text).then(function(ok){
+        if (ok) setStatus("stRS", "ok", "<b>recipe_data.js の新しい中身</b>を、コピーしました(" + fmt(text.length) + " 文字)。「メモ帳に貼り付ける方法」の手順で、貼り付けてください。");
+        else setStatus("stRS", "ng", "コピーできませんでした。上の「ファイルとして保存する」ボタンを、使ってください。");
+      });
+    });
+  });
+
   refresh();
 })();
 </script>
